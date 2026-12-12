@@ -24,7 +24,13 @@ What worked in our project:
 What did not work:
 -
 1. Motor Drivers
-   -
+   - While designing our PCB, we misread one line in the datasheet for our DRV8316 motor drivers. Instead of tying our nFault pin to the 3v3 plane with a resistor in between, we tied it directly. This caused the nFault pin to short every time on startup. Because this pin was theorized to go straight to power, we did not add room for reworkability on the board and put the 3v3 via directly next to the pin. This made it nearly impossible to add the required resistor to the pin without damaging other parts of the board.
+   - This error resulted in other internal failures in the drivers. The one that resulted in a hard stop of the board was the inability to commit changes sent from the SPI bus. Visible in the SPI_SCOPE_TEST.zip file, we inspected the entire transaction between the MCU and the driver. We saw the MCU was sending proper signals to the driver that should have configured it for FOC control, but the driver would only send back the defaults. Since our board was designed for specifically FOC, we were not able to continue with the project past this point.
+   - The signals viewable in the photos of the SPI transaction can be differentiated as follows:
+      -Yellow signal: Chip Select​
+      -Blue signal: Clock ​
+      -Red signal: MOSI​
+      -Green signal: MISO (returning default values, showing driver cannot commit commands)​ 
 <img width="1338" height="126" alt="Screenshot 2026-12-12 134207" src="https://github.com/user-attachments/assets/1ec744b9-954c-4810-bea7-eeb95c1635f1" />
 
 
