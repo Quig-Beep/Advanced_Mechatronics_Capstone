@@ -5,6 +5,11 @@ Our Fall 2026 semester project was the design, fabrication, and testing of a 3DO
 
 All of our code is accessible through the ME5305FinalProject.zip file. Code was flashed to our STM32G483RET6 MCU via ST-link and the STM32CubeIDE 2.2.0. 
 
+<img width="1283" height="1281" alt="PCB_LAYOUT" src="https://github.com/user-attachments/assets/77515d4f-086e-4f4b-9f82-0fc722ddc202" />
+<img width="3000" height="2000" alt="CAM_FRONT" src="https://github.com/user-attachments/assets/f6f83e53-bfa1-4d6e-a524-ecf860fda7c3" />
+<img width="3000" height="2000" alt="CAM_BACK" src="https://github.com/user-attachments/assets/5fa91a5d-f6c5-4505-9036-22a19e9145cd" />
+[Balancer_Schematic.pdf](https://github.com/user-attachments/files/36270555/Balancer_Schematic.pdf)
+
 What worked in our project:
 -
 1. MCU power up​ and code flashing via ST-Link
