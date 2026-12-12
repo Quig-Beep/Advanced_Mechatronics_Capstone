@@ -24,7 +24,9 @@ What worked in our project:
 What did not work:
 -
 1. Motor Drivers
-   - Th
+   -
+<img width="1338" height="126" alt="Screenshot 2026-12-12 134207" src="https://github.com/user-attachments/assets/1ec744b9-954c-4810-bea7-eeb95c1635f1" />
+
 
 What was untested / future test plans:
 -
