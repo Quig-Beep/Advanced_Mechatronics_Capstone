@@ -17,3 +17,12 @@ What worked in our project:
    - Our DRV8136 drivers successfully connected with our MCU through a shared SPI bus. They could send and receive data through this bus, but a PCB design error made them unable to commit the MCU's SPI commands and change its software configuration.​
 6. Motor hall sensor readings
    - The MCU received proper 6 step sequence from each motor​
+
+What did not work:
+
+What was untested / future test plans:
+1. Motor rotation and FOC control​
+   - Because we could not configure the drivers properly, we could not get our BLDC motors to rotate. The next step after verifying the drivers configuration would have been to calibrate our adcs and implement proper motor driving using assistance of the SimpleFOC online library​ (https://docs.simplefoc.com/)​​
+2. Closed loop control system and IMU integration​
+   -
+6. Mechanical design properly interfacing with PCB to balance cube​
