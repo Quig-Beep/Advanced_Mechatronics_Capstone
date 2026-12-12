@@ -5,15 +5,15 @@ All of our code is accessible through the ME5305FinalProject.zip file. Code was 
 
 What worked in our project:
 1. MCU power up​ and code flashing via ST-Link
-   a. Our power regulation hardware worked properly and facilitated the safe booting of our hardware. The MCU was able to
+   - Our power regulation hardware worked properly and facilitated the safe booting of our hardware. The MCU was able to
    communicate with our computer with zero issues.
 2. UART communication with MCU via ST-LINK, Bluetooth, and USB connections
-   a. We had multiple UART connection ports for both redundancy and ease of use. When we were testing, having a wireless connection method allowed for less outside disturbance than a wired one. The ST link was convenient to use when flashing and talking rapidly, as well as for initial UART tests. USB existed purely for redundancy in case the ST link and bluetooth connections failed. Our code includes a neat feature where whenever you communicate to the board, it saves the peripheral location to then send only to that peripheral. For example: if you send a message through the ST link, messages will only be sent through the ST link. However, if you send a message through bluetooth then every message moving forward will be through bluetooth. The code stores the last contacted peripheral in deep memory; if we reflash the code without disconnecting power then the MCU will continue broadcasting through the most recently used peripheral.​
+   - We had multiple UART connection ports for both redundancy and ease of use. When we were testing, having a wireless connection method allowed for less outside disturbance than a wired one. The ST link was convenient to use when flashing and talking rapidly, as well as for initial UART tests. USB existed purely for redundancy in case the ST link and bluetooth connections failed. Our code includes a neat feature where whenever you communicate to the board, it saves the peripheral location to then send only to that peripheral. For example: if you send a message through the ST link, messages will only be sent through the ST link. However, if you send a message through bluetooth then every message moving forward will be through bluetooth. The code stores the last contacted peripheral in deep memory; if we reflash the code without disconnecting power then the MCU will continue broadcasting through the most recently used peripheral.​
 3. Button and Buzzer functionalities
-   a. Reset button works as planned. Our selector button can toggle between edge and corner modes, with an audible cue from the buzzer to indicate the mode has changed.​
+   - Reset button works as planned. Our selector button can toggle between edge and corner modes, with an audible cue from the buzzer to indicate the mode has changed.​
 4.IMU read and calibration​
-   a. Our BNO055 chip successfully calibrated and could output accelerometer and gyroscope data.
+   - Our BNO055 chip successfully calibrated and could output accelerometer and gyroscope data.
 5. Motor driver SPI communication with MCU
-   a. Our DRV8136 drivers successfully connected with our MCU through a shared SPI bus. They could send and receive data through this bus, but a PCB design error made them unable to commit the MCU's SPI commands and change its software configuration.​
+   - Our DRV8136 drivers successfully connected with our MCU through a shared SPI bus. They could send and receive data through this bus, but a PCB design error made them unable to commit the MCU's SPI commands and change its software configuration.​
 6. Motor hall sensor readings
-   a. The MCU received proper 6 step sequence from each motor​
+   - The MCU received proper 6 step sequence from each motor​
