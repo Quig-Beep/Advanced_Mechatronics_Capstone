@@ -5,11 +5,11 @@ All of our code is accessible through the ME5305FinalProject.zip file. Code was 
 
 What worked in our project:
 1. MCU power up​ and code flashing via ST-Link
-a. Our power regulation hardware worked properly and facilitated the safe booting of our hardware. The MCU was able to
+   a. Our power regulation hardware worked properly and facilitated the safe booting of our hardware. The MCU was able to
    communicate with our computer with zero issues.
-3. UART communication with MCU via ST-LINK, Bluetooth, and USB connections
+2. UART communication with MCU via ST-LINK, Bluetooth, and USB connections
    a. We had multiple UART connection ports for both redundancy and ease of use. When we were testing, having a wireless connection method allowed for less outside disturbance than a wired one. The ST link was convenient to use when flashing and talking rapidly, as well as for initial UART tests. USB existed purely for redundancy in case the ST link and bluetooth connections failed. Our code includes a neat feature where whenever you communicate to the board, it saves the peripheral location to then send only to that peripheral. For example: if you send a message through the ST link, messages will only be sent through the ST link. However, if you send a message through bluetooth then every message moving forward will be through bluetooth. The code stores the last contacted peripheral in deep memory; if we reflash the code without disconnecting power then the MCU will continue broadcasting through the most recently used peripheral.​
-4. Button and Buzzer functionalities
+3. Button and Buzzer functionalities
    a. Reset button works as planned. Our selector button can toggle between edge and corner modes, with an audible cue from the buzzer to indicate the mode has changed.​
 4.IMU read and calibration​
    a. Our BNO055 chip successfully calibrated and could output accelerometer and gyroscope data.
