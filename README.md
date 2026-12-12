@@ -5,7 +5,6 @@ All of our code is accessible through the ME5305FinalProject.zip file. Code was 
 
 What worked in our project:
 1. MCU power up​ and code flashing via ST-Link
-
    a. Our power regulation hardware worked properly and facilitated the safe booting of our hardware. The MCU was able to
    communicate with our computer with zero issues.
 3. UART communication with MCU via ST-LINK, Bluetooth, and USB connections
