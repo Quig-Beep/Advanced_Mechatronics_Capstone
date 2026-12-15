@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3DOF Balancing Cube</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background-color: #f4f6f8;
+      margin: 0;
+    }
+
+    header {
+      background-color: #17324d;
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 850px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px 25px;
+      margin-bottom: 20px;
+    }
+
+    a {
+      color: #155b99;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>3DOF Balancing Cube</h1>
+    <p>Fall 2026 Advanced Mechatronics Capstone</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Project Overview</h2>
+      <p>
+        For our semester project, we designed, fabricated, and tested a
+        three-degree-of-freedom balancing cube inspired by ETH Zurich's
+        <a href="https://www.youtube.com/watch?v=n_6p-1J551Y">Cubli</a>.
+      </p>
+      <p>
+        Our cube was designed to balance on an edge or corner after being
+        placed in position and activated with a button. A selector button
+        switches between edge and corner modes.
+      </p>
+    </section>
+
+    <section>
+      <h2>Hardware and Software</h2>
+      <p>
+        The project uses an STM32G483RET6 microcontroller, a BNO055
+        inertial measurement unit, and DRV8136 motor drivers. We flashed
+        the code using an ST-Link and STM32CubeIDE 2.2.0.
+      </p>
+    </section>
+
+    <section>
+      <h2>Testing Results</h2>
+      <ul>
+        <li>The MCU powered up and code was flashed successfully.</li>
+        <li>UART communication worked through ST-Link, Bluetooth, and USB.</li>
+        <li>The reset button, mode selector, and buzzer worked.</li>
+        <li>The IMU calibrated and provided accelerometer and gyroscope data.</li>
+        <li>The motor drivers communicated over SPI, although a PCB design
+            error prevented them from applying configuration commands.</li>
+        <li>The MCU received the six-step Hall sensor sequence from each motor.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Project Photos</h2>
+      <p>Photos coming soon!</p>
+    </section>
+
+    <section>
+      <h2>Project Files</h2>
+      <p>
+        <a href="https://github.com/deltaxepsilon-ship-it/Advanced_Mechatronics_Capstone">
+          View our GitHub repository and README
+        </a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Fall 2026 Advanced Mechatronics Capstone</p>
+  </footer>
+</body>
+</html>
