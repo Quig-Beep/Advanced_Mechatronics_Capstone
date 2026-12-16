@@ -401,9 +401,15 @@
         Each BLDC motor produced a valid six-state Hall sequence when turned by
         hand. This verified Hall-sensor connectivity and established the
         rotor-position feedback needed for later commutation and
-        field-oriented control.
+        field-oriented control. A video of the sequence outputting to PUTTY with 
+        our "HALL WATCH" command can be viewed below.
       </p>
 
+      <video controls style="width: 100%; border-radius: 6px;">
+      <source src="assets/Halltest.mp4" type="video/mp4">
+      Your browser does not support embedded video.
+      </video>
+      
       <h3>DRV8316 SPI Communication</h3>
       <p>
         All three DRV8316 motor drivers communicated with the STM32 through a
