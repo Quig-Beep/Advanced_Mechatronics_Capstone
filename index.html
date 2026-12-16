@@ -228,14 +228,6 @@
       <a href="PCB Images/Balancer_Schematic.pdf" target="_blank">
         View the board schematic in the attached PDF
       </a>
-      
-      <figure>
-      <figcaption>
-        V1 full design CAD image
-      </figcaption>
-        <img src="PCB Images/CUBE.png" alt="Cube CAD Image" 
-          style="width: 100%; height: auto; border-radius: 6px;">
-      </figure>
 
       <figcaption>
         V1 full built design
@@ -277,19 +269,24 @@
         cube axis. Accelerating or decelerating a wheel changes its angular
         momentum, producing a counteracting torque on the cube. The combined
         reaction-wheel torques would be used to oppose gravity-driven rotation
-        about the selected edge or corner.
+        about the edge or corner depending on the cube's selected mode.
       </p>
 
       <p>
-        Edge and corner operation were designed as fixed modes rather than
-        arbitrary balance configurations. This approach allows each mode to
-        use a known orientation reference and independently tuned controller
-        gains.
+        Edge and corner operation were planned to be designed as two separate modes,
+        selectable via the user input button. This would allow for two different
+        linearized control schemes to be used instead of a much more complex
+        model that would handle both. 
       </p>
-
-      <div class="image-placeholder">
-        Replace this box with a CAD rendering or photo of the assembled cube.
-      </div>
+     
+      <figure>
+      <figcaption>
+        V1 full design CAD image
+      </figcaption>
+        <img src="PCB Images/CUBE.png" alt="Cube CAD Image" 
+          style="width: 100%; height: auto; border-radius: 6px;">
+      </figure>
+      
     </section>
 
     <section>
