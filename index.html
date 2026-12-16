@@ -432,34 +432,6 @@
     </section>
 
     <section>
-      <h2>Bring-Up Evidence</h2>
-
-      <figure>
-        <img
-          src="https://github.com/user-attachments/assets/1ec744b9-954c-4810-bea7-eeb95c1635f1"
-          alt="SPI scope capture showing chip select, clock, MOSI, and MISO">
-        <figcaption>
-          DRV8316 SPI test capture. Yellow is chip select, blue is clock, red
-          is MOSI, and green is MISO. The MCU sent valid SPI frames and the
-          driver returned readable register values.
-        </figcaption>
-      </figure>
-
-      <h3>SPI Signal Key</h3>
-      <ul>
-        <li><strong>Yellow:</strong> chip select (nSCS)</li>
-        <li><strong>Blue:</strong> SPI clock (SCLK)</li>
-        <li><strong>Red:</strong> controller-to-driver data (MOSI)</li>
-        <li><strong>Green:</strong> driver-to-controller data (MISO)</li>
-      </ul>
-
-      <div class="image-placeholder">
-        Add a terminal screenshot here showing IMU calibration, Euler angles,
-        quaternions, or Hall-sensor transitions.
-      </div>
-    </section>
-
-    <section>
       <h2>Limitation Identified During Bring-Up</h2>
 
       <div class="callout">
@@ -488,6 +460,30 @@
         near the STM32's 3.3 V ADC limit and were not suitable for
         current-controlled FOC in the V1 system.
       </p>
+
+      <figure>
+        <img
+          src="https://github.com/user-attachments/assets/1ec744b9-954c-4810-bea7-eeb95c1635f1"
+          alt="SPI scope capture showing chip select, clock, MOSI, and MISO">
+        <figcaption>
+          DRV8316 SPI test capture. Yellow is chip select, blue is clock, red
+          is MOSI, and green is MISO. The MCU sent valid SPI frames and the
+          driver returned readable register values.
+        </figcaption>
+      </figure>
+
+      <h3>SPI Signal Key</h3>
+      <ul>
+        <li><strong>Yellow:</strong> chip select (nSCS)</li>
+        <li><strong>Blue:</strong> SPI clock (SCLK)</li>
+        <li><strong>Red:</strong> controller-to-driver data (MOSI)</li>
+        <li><strong>Green:</strong> driver-to-controller data (MISO)</li>
+      </ul>
+
+      <div class="image-placeholder">
+        Add a terminal screenshot here showing IMU calibration, Euler angles,
+        quaternions, or Hall-sensor transitions.
+      </div>
     </section>
 
     <section>
@@ -500,15 +496,23 @@
           rework and validation.
         </li>
         <li>
-          <strong>Commission motor rotation and FOC.</strong> After reliable
+          <strong>Procure proper ADC readings.</strong> Currently our ADC's read
+          on the high end of their range, most likely due to to other motor driver
+          issues. Validating this is not the case on V2 is imperative.
+        </li>
+        <li>
+          <strong>Implement motor rotation and FOC.</strong> After reliable
           driver configuration is established, validate motor rotation, correct
           the current-sense analog scaling, and complete Hall-assisted
-          field-oriented control.
+          field-oriented control. This would be done in assistance with
+          [The SimpleFOC library](https://docs.simplefoc.com/) online as
+          a framework.
         </li>
         <li>
           <strong>Implement closed-loop balance control.</strong> Port the
           MATLAB control model to the STM32, use IMU orientation feedback, and
-          tune separate controllers for fixed edge and corner operation.
+          tune separate controllers for fixed edge and corner operation depending
+          on user selection.
         </li>
         <li>
           <strong>Validate battery-powered operation.</strong> After current
@@ -516,9 +520,9 @@
           supply, connect the battery system for self-contained operation.
         </li>
         <li>
-          <strong>Integrate and tune the complete cube.</strong> Mount the PCB
-          and reaction-wheel assemblies into the final cube, then tune the
-          combined mechanical and control system for stable balancing.
+          <strong>Integrate and tune the complete cube.</strong> Tune the
+          combined mechanical and control system for stable balancing on its edge.
+          When this is complete, move to tuning the system for its corner mode.
         </li>
       </ol>
     </section>
