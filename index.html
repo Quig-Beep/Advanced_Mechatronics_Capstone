@@ -480,7 +480,7 @@
         the board was technically possible but extremely difficult; the pins
         were tied almost directly to a via to the 3V3 plane. A proper fix
         would have required an intensive amount of "Dead Bug Wiring" that
-        we did not have the tools or skills to perform. Because the drivers 
+        we did not have the tools nor skills to perform. Because the drivers 
         could not be reliably configured for the intended motor-control mode 
         and rework was not considered feasable, a hard stop on the project was
         reached and motor operation was not attempted.
@@ -505,7 +505,7 @@
       <figcaption>
         SPI Testing configuration, support was cut for ease of access
       </figcaption>
-        <img src=SPI_SCOPE_TEST/Setup.jpeg" alt="Total Setup" 
+        <img src="SPI_SCOPE_TEST/Setup.jpeg" alt="Total Setup" 
           style="width: 100%; height: auto; border-radius: 6px;">
       </figure>
 
@@ -651,35 +651,72 @@
               grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
               gap: 15px;">
 
-    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_1.jpeg" alt="DRV8316 SPI transaction 1"
-         style="width: 100%; height: auto; border-radius: 6px;">
+    <figure style="margin: 0;">
+      <figcaption><strong>SPI Transaction 1</strong></figcaption>
+      <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_1.jpeg"
+           alt="DRV8316 SPI transaction 1"
+           style="width: 100%; height: auto; border-radius: 6px;">
+    </figure>
 
-    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_2.jpeg" alt="DRV8316 SPI transaction 2"
-         style="width: 100%; height: auto; border-radius: 6px;">
+    <figure style="margin: 0;">
+      <figcaption><strong>SPI Transaction 2</strong></figcaption>
+      <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_2.jpeg"
+           alt="DRV8316 SPI transaction 2"
+           style="width: 100%; height: auto; border-radius: 6px;">
+    </figure>
 
-    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_3.jpeg" alt="DRV8316 SPI transaction 3"
-         style="width: 100%; height: auto; border-radius: 6px;">
+    <figure style="margin: 0;">
+      <figcaption><strong>SPI Transaction 3</strong></figcaption>
+      <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_3.jpeg"
+           alt="DRV8316 SPI transaction 3"
+           style="width: 100%; height: auto; border-radius: 6px;">
+    </figure>
 
-    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_4.jpeg" alt="DRV8316 SPI transaction 4"
-         style="width: 100%; height: auto; border-radius: 6px;">
+    <figure style="margin: 0;">
+      <figcaption><strong>SPI Transaction 4</strong></figcaption>
+      <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_4.jpeg"
+           alt="DRV8316 SPI transaction 4"
+           style="width: 100%; height: auto; border-radius: 6px;">
+    </figure>
 
-    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_5.jpeg" alt="DRV8316 SPI transaction 5"
-         style="width: 100%; height: auto; border-radius: 6px;">
+    <figure style="margin: 0;">
+      <figcaption><strong>SPI Transaction 5</strong></figcaption>
+      <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_5.jpeg"
+           alt="DRV8316 SPI transaction 5"
+           style="width: 100%; height: auto; border-radius: 6px;">
+    </figure>
 
-    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_6.jpeg" alt="DRV8316 SPI transaction 6"
-         style="width: 100%; height: auto; border-radius: 6px;">
+    <figure style="margin: 0;">
+      <figcaption><strong>SPI Transaction 6</strong></figcaption>
+      <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_6.jpeg"
+           alt="DRV8316 SPI transaction 6"
+           style="width: 100%; height: auto; border-radius: 6px;">
+    </figure>
 
-    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_7.jpeg" alt="DRV8316 SPI transaction 7"
-         style="width: 100%; height: auto; border-radius: 6px;">
+    <figure style="margin: 0;">
+      <figcaption><strong>SPI Transaction 7</strong></figcaption>
+      <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_7.jpeg"
+           alt="DRV8316 SPI transaction 7"
+           style="width: 100%; height: auto; border-radius: 6px;">
+    </figure>
 
-    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_8.jpeg" alt="DRV8316 SPI transaction 8"
-         style="width: 100%; height: auto; border-radius: 6px;">
+    <figure style="margin: 0;">
+      <figcaption><strong>SPI Transaction 8</strong></figcaption>
+      <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_8.jpeg"
+           alt="DRV8316 SPI transaction 8"
+           style="width: 100%; height: auto; border-radius: 6px;">
+    </figure>
 
-    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_9.jpeg" alt="DRV8316 SPI transaction 9"
-         style="width: 100%; height: auto; border-radius: 6px;">
+    <figure style="margin: 0;">
+      <figcaption><strong>SPI Transaction 9</strong></figcaption>
+      <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_9.jpeg"
+           alt="DRV8316 SPI transaction 9"
+           style="width: 100%; height: auto; border-radius: 6px;">
+    </figure>
+
   </div>
 </figure>
-
+      
   <p>
     The final readbacks returned <code>CTRL2 = 0x60</code>,
     <code>CTRL4 = 0x10</code>, and <code>CTRL6 = 0x00</code>: the default
@@ -701,15 +738,17 @@
         <li>
           <strong>Procure proper ADC readings.</strong> Currently our ADC's read
           on the high end of their range, most likely due to to other motor driver
-          issues. Validating this is not the case on V2 is imperative.
+          issues. We need to validate this is not the case on V2.
         </li>
         <li>
           <strong>Implement motor rotation and FOC.</strong> After reliable
           driver configuration is established, validate motor rotation, correct
           the current-sense analog scaling, and complete Hall-assisted
           field-oriented control. This would be done in assistance with
-          [The SimpleFOC library](https://docs.simplefoc.com/) online as
-          a framework.
+          <a href="https://docs.simplefoc.com/">
+          The SimpleFOC library
+          </a> 
+          online as a framework.
         </li>
         <li>
           <strong>Implement closed-loop balance control.</strong> Port the
