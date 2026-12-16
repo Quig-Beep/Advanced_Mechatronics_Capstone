@@ -459,8 +459,8 @@
                 src="https://github.com/user-attachments/assets/1ec744b9-954c-4810-bea7-eeb95c1635f1"
                 alt="SPI scope capture showing chip select, clock, MOSI, and MISO">
             </figure>
-      
-      <p>
+
+        <p>
         The primary V1 limitation that resulted in a total work stoppage 
         involved the DRV8316 nFAULT connection. The nFAULT output was tied 
         directly to the 3.3 V plane instead of using the required pull-up resistor.
@@ -468,9 +468,9 @@
         correctly identified that the pin needed to be pulled above 2.2V on startup
         but forgot that the pin would pull logic-low. This resulted in the
         nFAULT pin shorting out on startup and permanently afterwards. 
-      </p>
-
-      <p>
+        </p>
+      
+        <p>
         SPI reads continued to function, but configuration writes did not
         persist. Scope captures showed valid write commands from the STM32,
         while subsequent reads returned default register values from the
@@ -499,6 +499,37 @@
         captures showed valid write commands from the STM32 while subsequent reads 
         returned default register values from the drivers.
       </p>
+      
+      <figure>
+      <figcaption>
+        SPI Testing configuration, support was cut for ease of access
+      </figcaption>
+            
+      <div style="display: grid;
+                  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                  gap: 15px;">
+    
+        <img src="SPI_SCOPE_TEST/Setup.jpeg"
+             alt="Total setup"
+             style="width: 100%; height: auto; border-radius: 6px;">
+    
+        <img src="SPI_SCOPE_TEST/Setup_Zoom_1.jpeg"
+             alt="zoom1"
+             style="width: 100%; height: auto; border-radius: 6px;">
+    
+        <img src="SPI_SCOPE_TEST/Setup_Zoom_2.jpeg"
+             alt="zoom2"
+             style="width: 100%; height: auto; border-radius: 6px;">
+    
+        <img src="SPI_SCOPE_TEST/Setup_Zoom_3.jpeg"
+             alt="zoom3"
+             style="width: 100%; height: auto; border-radius: 6px;">
+    
+        <img src="SPI_SCOPE_TEST/Setup_Zoom_4.jpeg"
+             alt="zoom4"
+             style="width: 100%; height: auto; border-radius: 6px;">
+      </div>
+    </figure>
 
       <h3>SPI Signal Key</h3>
       <ul>
@@ -508,10 +539,6 @@
         <li><strong>Green:</strong> driver-to-controller data (MISO)</li>
       </ul>
 
-      <div class="image-placeholder">
-        Add a terminal screenshot here showing IMU calibration, Euler angles,
-        quaternions, or Hall-sensor transitions.
-      </div>
     </section>
 
     <section>
@@ -635,6 +662,53 @@
     electrically valid, but the driver did not retain the requested
     configuration changes.
   </p>
+
+ <figure>
+  <div style="display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+              gap: 15px;">
+
+    <img src="SPI_SCOPE_TEST/Scope_Setup.jpeg" alt="Scope Setup"
+         style="width: 100%; height: auto; border-radius: 6px;">
+
+    <img src="SPI_SCOPE_TEST/Complete_SPI_Transaction.jpeg" alt="Complete SPI Transaction"
+         style="width: 100%; height: auto; border-radius: 6px;">
+
+    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_1.jpeg" alt="DRV8316 SPI transaction 1"
+         style="width: 100%; height: auto; border-radius: 6px;">
+
+    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_2.jpeg" alt="DRV8316 SPI transaction 2"
+         style="width: 100%; height: auto; border-radius: 6px;">
+
+    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_3.jpeg" alt="DRV8316 SPI transaction 3"
+         style="width: 100%; height: auto; border-radius: 6px;">
+
+    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_4.jpeg" alt="DRV8316 SPI transaction 4"
+         style="width: 100%; height: auto; border-radius: 6px;">
+
+    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_5.jpeg" alt="DRV8316 SPI transaction 5"
+         style="width: 100%; height: auto; border-radius: 6px;">
+
+    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_6.jpeg" alt="DRV8316 SPI transaction 6"
+         style="width: 100%; height: auto; border-radius: 6px;">
+
+    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_7.jpeg" alt="DRV8316 SPI transaction 7"
+         style="width: 100%; height: auto; border-radius: 6px;">
+
+    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_8.jpeg" alt="DRV8316 SPI transaction 8"
+         style="width: 100%; height: auto; border-radius: 6px;">
+
+    <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_9.jpeg" alt="DRV8316 SPI transaction 9"
+         style="width: 100%; height: auto; border-radius: 6px;">
+  </div>
+
+  <figcaption>
+    DRV8316 SPI scope captures. Yellow is chip select, blue is clock, red is
+    MOSI, and green is MISO. The sequence shows register reads, configuration
+    writes, and readback verification.
+  </figcaption>
+</figure>
+  
 </section>
     
     <section>
