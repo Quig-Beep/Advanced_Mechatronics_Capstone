@@ -232,7 +232,7 @@
       <figcaption>
         V1 full built design
       </figcaption>
-        <img src="PCB Images/CUBEIRL.png" alt="Cube Real Image" 
+        <img src="PCB Images/CUBEIRL.jpeg" alt="Cube Real Image" 
           style="width: 100%; height: auto; border-radius: 6px;">
       </figure>
       
@@ -312,26 +312,26 @@
       <h2>Firmware Architecture</h2>
 
       <p>
-        The firmware separates CubeMX-generated hardware configuration from
-        project-specific C++ application and driver code. The main application
-        initializes devices, handles diagnostics, and coordinates periodic
-        sensor processing. Independent drivers manage the IMU, motor-driver
-        SPI communication, Hall decoding, three-phase PWM, and voltage-mode
-        field-oriented-control calculations.
-      </p>
-
-      <p>
         This project was mainly approached as an introduction and practical
         application in PCB design. Our knowledge in C/C++ is rudimentary at
         best and writing all the code for a proper balancing device would
         take much longer than the time alloted for the entire project.
         Thus, much of our code was assembled using ChatGPT Codex. We 
         acknowledge this is bad practice. However, the main goal of our
-        semester was to design, fabricate, and test our mechanical/electrical
+        semester was to design, fabricate, and test our mechanical/ electrical
         designs. The use of AI tools was extremely helpful for rapid
         prototyping and deployment to test our boards features. The code
         follows structures we would traditionally not imlement if we had the
         time to properly sit down and write it ourselves.
+      </p>
+      
+      <p>
+        The firmware separates CubeMX-generated hardware configuration from
+        project-specific C++ application and driver code. The main application
+        initializes devices, handles diagnostics, and coordinates periodic
+        sensor processing. Independent drivers manage the IMU, motor-driver
+        SPI communication, Hall decoding, three-phase PWM, and voltage-mode
+        field-oriented-control calculations.
       </p>
 
       <div class="two-column">
@@ -504,38 +504,6 @@
           combined mechanical and control system for stable balancing.
         </li>
       </ol>
-    </section>
-
-    <section>
-      <h2>Demonstration Videos</h2>
-
-      <h3>IMU and Serial Diagnostics</h3>
-      <p>
-        Add a video demonstrating BNO055 initialization, calibration status,
-        Euler/quaternion output, and serial commands.
-      </p>
-
-      <!-- Replace assets/imu-demo.mp4 with your uploaded video file. -->
-      <!--
-      <video controls>
-        <source src="assets/imu-demo.mp4" type="video/mp4">
-        Your browser does not support embedded video.
-      </video>
-      -->
-
-      <h3>Hall-Sensor Test</h3>
-      <p>
-        Add a video showing valid Hall-state transitions while a reaction wheel
-        is rotated by hand.
-      </p>
-
-      <!-- Replace assets/hall-demo.mp4 with your uploaded video file. -->
-      <!--
-      <video controls>
-        <source src="assets/hall-demo.mp4" type="video/mp4">
-        Your browser does not support embedded video.
-      </video>
-      -->
     </section>
 
     <section>
