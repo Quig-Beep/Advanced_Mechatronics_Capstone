@@ -264,6 +264,14 @@
     <section>
       <h2>Mechanical and Control Design</h2>
 
+      <figure>
+      <figcaption>
+        V1 full design CAD image
+      </figcaption>
+        <img src="PCB Images/CUBE.png" alt="Cube CAD Image" 
+          style="width: 100%; height: auto; border-radius: 6px;">
+      </figure>
+      
       <p>
         Each reaction wheel was intended to apply corrective torque about one
         cube axis. Accelerating or decelerating a wheel changes its angular
@@ -278,15 +286,26 @@
         linearized control schemes to be used instead of a much more complex
         model that would handle both. 
       </p>
+
+      <p>
+        A physical and thermal model for the edge controller were developed in matlab
+        to test the feasability of our selected motors. The thermal model was implemented 
+        to verify the motor would not burn out when faced with torques above nominal for 
+        short periods of time. The model showed the cube could recover from about a maximum 
+        of a five-degree disturbance​ when starting in its balanced position. ​
+      </p>
      
-      <figure>
+     <figure>
       <figcaption>
-        V1 full design CAD image
+        MATLAB Sim Output
       </figcaption>
-        <img src="PCB Images/CUBE.png" alt="Cube CAD Image" 
+        <img src="PCB Images/model.png" alt="MATLAB sim results" 
           style="width: 100%; height: auto; border-radius: 6px;">
       </figure>
-      
+
+      <a href="PCB Images/Modeling.pdf" target="_blank">
+        Hand calcs for the MATLAB physical model can be viewed in the attached PDF
+      </a>
     </section>
 
     <section>
@@ -320,13 +339,7 @@
           </p>
         </div>
       </div>
-
-      <p>
-        A key bring-up safety decision was to keep the shared DRVOFF signal
-        asserted. This prevented motor bridges from energizing while
-        communications, sensor interfaces, and driver configuration were being
-        tested.
-      </p>
+      
     </section>
 
     <section>
