@@ -246,7 +246,8 @@
       <a href="PCB Images/Balancer_Schematic.pdf" target="_blank">
         View the board schematic in the attached PDF
       </a>
-
+      
+      <figure>
       <figcaption>
         V1 full built design
       </figcaption>
@@ -494,7 +495,7 @@
       </p>
 
       <p>
-        Pictured below is the scope capture performed to verify that the MCU was
+        Pictured below is the setup for our SPI test to verify that the MCU was
         sending proper commands through the SPI bus. Stated previously, these scope 
         captures showed valid write commands from the STM32 while subsequent reads 
         returned default register values from the drivers.
@@ -504,55 +505,19 @@
       <figcaption>
         SPI Testing configuration, support was cut for ease of access
       </figcaption>
-            
-      <div style="display: grid;
-                  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-                  gap: 15px;">
-    
-        <img src="SPI_SCOPE_TEST/Setup.jpeg"
-             alt="Total setup"
-             style="width: 100%; height: auto; border-radius: 6px;">
-    
-        <img src="SPI_SCOPE_TEST/Setup_Zoom_1.jpeg"
-             alt="zoom1"
-             style="width: 100%; height: auto; border-radius: 6px;">
-    
-        <img src="SPI_SCOPE_TEST/Setup_Zoom_2.jpeg"
-             alt="zoom2"
-             style="width: 100%; height: auto; border-radius: 6px;">
-    
-        <img src="SPI_SCOPE_TEST/Setup_Zoom_3.jpeg"
-             alt="zoom3"
-             style="width: 100%; height: auto; border-radius: 6px;">
-    
-        <img src="SPI_SCOPE_TEST/Setup_Zoom_4.jpeg"
-             alt="zoom4"
-             style="width: 100%; height: auto; border-radius: 6px;">
-      </div>
-    </figure>
+        <img src=SPI_SCOPE_TEST/Setup.jpeg" alt="Total Setup" 
+          style="width: 100%; height: auto; border-radius: 6px;">
+      </figure>
 
-      <h3>SPI Signal Key</h3>
-      <ul>
-        <li><strong>Yellow:</strong> chip select (nSCS)</li>
-        <li><strong>Blue:</strong> SPI clock (SCLK)</li>
-        <li><strong>Red:</strong> controller-to-driver data (MOSI)</li>
-        <li><strong>Green:</strong> driver-to-controller data (MISO)</li>
-      </ul>
-
-    </section>
-
-    <section>
-  <h2>DRV8316 SPI Configuration Test</h2>
-
-  <p>
-    The firmware performs nine SPI transactions with Motor 1's DRV8316 driver.
+      <p>
+    The firmware performed nine SPI transactions with Motor 1's DRV8316 driver.
     It reads three configuration registers, attempts to update them, and then
-    reads them again to verify that the writes persisted. The shared hardware
-    DRVOFF signal remains asserted throughout this test, so no motor is
-    energized.
-  </p>
+    reads them again to verify that the writes persisted. The table below details
+    specific transactions and the key details the correlation between signals
+    and outputs on the scope.
+    </p>
 
-  <table style="width: 100%; border-collapse: collapse;">
+    <table style="width: 100%; border-collapse: collapse;">
     <thead>
       <tr style="background-color: #17324d; color: white;">
         <th style="padding: 10px; text-align: left;">Transaction</th>
@@ -654,15 +619,20 @@
       </tr>
     </tbody>
   </table>
+  
+      <h3>SPI Signal Key</h3>
+      <ul>
+        <li><strong>Yellow:</strong> chip select (nSCS)</li>
+        <li><strong>Blue:</strong> SPI clock (SCLK)</li>
+        <li><strong>Red:</strong> controller-to-driver data (MOSI)</li>
+        <li><strong>Green:</strong> driver-to-controller data (MISO)</li>
+      </ul>
 
-  <p>
-    The final readbacks returned <code>CTRL2 = 0x60</code>,
-    <code>CTRL4 = 0x10</code>, and <code>CTRL6 = 0x00</code>: the default
-    register values. This established that SPI reads and writes were
-    electrically valid, but the driver did not retain the requested
-    configuration changes.
-  </p>
-
+      <p>
+    Below is images of our entire transaction as well as the indiviual 
+    transactions sent during the SPI test.
+    </p>
+      
  <figure>
   <div style="display: grid;
               grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -673,6 +643,13 @@
 
     <img src="SPI_SCOPE_TEST/Complete_SPI_Transaction.jpeg" alt="Complete SPI Transaction"
          style="width: 100%; height: auto; border-radius: 6px;">
+    </div>
+    </figure>
+
+  <figure>
+  <div style="display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+              gap: 15px;">
 
     <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_1.jpeg" alt="DRV8316 SPI transaction 1"
          style="width: 100%; height: auto; border-radius: 6px;">
@@ -701,14 +678,15 @@
     <img src="SPI_SCOPE_TEST/Individual_SPI_Transactions/Transaction_9.jpeg" alt="DRV8316 SPI transaction 9"
          style="width: 100%; height: auto; border-radius: 6px;">
   </div>
-
-  <figcaption>
-    DRV8316 SPI scope captures. Yellow is chip select, blue is clock, red is
-    MOSI, and green is MISO. The sequence shows register reads, configuration
-    writes, and readback verification.
-  </figcaption>
 </figure>
-  
+
+  <p>
+    The final readbacks returned <code>CTRL2 = 0x60</code>,
+    <code>CTRL4 = 0x10</code>, and <code>CTRL6 = 0x00</code>: the default
+    register values. This established that SPI reads and writes were
+    electrically valid, but the driver did not retain the requested
+    configuration changes.
+  </p>
 </section>
     
     <section>
