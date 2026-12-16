@@ -89,7 +89,7 @@ The board has successfully demonstrated:
 - Valid Hall-state transitions from all three motors when turned by hand.
 - ADC DMA scan operation, although the installed current-sense signals currently saturate near the ADC’s 3.3 V range and are not suitable for control.
 - DRV8316 SPI signaling and readable status/configuration registers.
-The firmware intentionally does not enable motor PWM or release the shared hardware DRVOFF pin yet. The DRV8316 devices return readable SPI data but currently cannot retain configuration writes.
+The DRV8316 devices return readable SPI data but currently cannot retain configuration writes.
 
 What worked in our project:
 -
