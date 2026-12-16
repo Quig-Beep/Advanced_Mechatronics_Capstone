@@ -387,9 +387,10 @@
 
       <h3>MCU Power-Up and Programming</h3>
       <p>
-        The board power-regulation hardware supported safe MCU startup. The
-        STM32G483RET6 was successfully programmed and debugged through ST-Link
-        using STM32CubeIDE 2.2.0.
+        The boards reverse polarity circuitry, buck converter, and linear 
+        regulator supported safe MCU startup. Motor, 5V, and 3V3 rails maintained
+        appropriate voltages. The STM32G483RET6 was successfully programmed 
+        and debugged through ST-Link using STM32CubeIDE 2.2.0.
       </p>
 
       <h3>Multi-Interface Communication</h3>
@@ -444,53 +445,60 @@
       <h3>DRV8316 SPI Communication</h3>
       <p>
         All three DRV8316 motor drivers communicated with the STM32 through a
-        shared SPI bus with independent chip-select lines. Oscilloscope
-        captures verified valid chip-select timing, 16 clock cycles per
-        transaction, intended MOSI command frames, and meaningful MISO
-        responses.
+        shared SPI bus with independent chip-select lines.
       </p>
     </section>
 
     <section>
-      <h2>Limitation Identified During Bring-Up</h2>
-
-      <div class="callout">
-        <strong>Motor PWM was intentionally not enabled.</strong> The shared
-        DRVOFF signal remained asserted throughout motor-driver bring-up.
-      </div>
-
+      <h2>Limitations Identified During Bring-Up</h2>
+      <figure>
+         <figcaption>
+                DRV8316 datasheet snippet detailing proper nFAULT pin wiring.
+              </figcaption>
+              <img
+                src="https://github.com/user-attachments/assets/1ec744b9-954c-4810-bea7-eeb95c1635f1"
+                alt="SPI scope capture showing chip select, clock, MOSI, and MISO">
+            </figure>
+      
       <p>
-        The primary V1 limitation involved the DRV8316 nFAULT connection. The
-        nFAULT output was tied directly to the 3.3 V plane instead of using the
-        required pull-up resistor. This violated the intended fault-output and
-        power-up arrangement for the motor drivers.
+        The primary V1 limitation that resulted in a total work stoppage 
+        involved the DRV8316 nFAULT connection. The nFAULT output was tied 
+        directly to the 3.3 V plane instead of using the required pull-up resistor.
+        This was done due to an oversight in the reading of the datasheet; we
+        correctly identified that the pin needed to be pulled above 2.2V on startup
+        but forgot that the pin would pull logic-low. This resulted in the
+        nFAULT pin shorting out on startup and permanently afterwards. 
       </p>
 
       <p>
         SPI reads continued to function, but configuration writes did not
         persist. Scope captures showed valid write commands from the STM32,
         while subsequent reads returned default register values from the
-        drivers. Because the drivers could not be reliably configured for the
-        intended motor-control mode, motor operation was not attempted.
+        drivers. Our drivers defaulted to a six-step commutation framework
+        instead of the FOC setup required by our trace routing. Reworking
+        the board was technically possible but extremely difficult; the pins
+        were tied almost directly to a via to the 3V3 plane. A proper fix
+        would have required an intensive amount of "Dead Bug Wiring" that
+        we did not have the tools or skills to perform. Because the drivers 
+        could not be reliably configured for the intended motor-control mode 
+        and rework was not considered feasable, a hard stop on the project was
+        reached and motor operation was not attempted.
       </p>
 
       <p>
         The ADC/DMA firmware also successfully performed three-channel scans
         for each motor. However, the installed current-sense signals saturated
         near the STM32's 3.3 V ADC limit and were not suitable for
-        current-controlled FOC in the V1 system.
+        current-controlled FOC in the V1 system. It is suspected this was tied to
+        the nFault issue but that could not be verified.
       </p>
 
-      <figure>
-        <img
-          src="https://github.com/user-attachments/assets/1ec744b9-954c-4810-bea7-eeb95c1635f1"
-          alt="SPI scope capture showing chip select, clock, MOSI, and MISO">
-        <figcaption>
-          DRV8316 SPI test capture. Yellow is chip select, blue is clock, red
-          is MOSI, and green is MISO. The MCU sent valid SPI frames and the
-          driver returned readable register values.
-        </figcaption>
-      </figure>
+      <p>
+        Pictured below is the scope capture performed to verify that the MCU was
+        sending proper commands through the SPI bus. Stated previously, these scope 
+        captures showed valid write commands from the STM32 while subsequent reads 
+        returned default register values from the drivers.
+      </p>
 
       <h3>SPI Signal Key</h3>
       <ul>
@@ -506,6 +514,129 @@
       </div>
     </section>
 
+    <section>
+  <h2>DRV8316 SPI Configuration Test</h2>
+
+  <p>
+    The firmware performs nine SPI transactions with Motor 1's DRV8316 driver.
+    It reads three configuration registers, attempts to update them, and then
+    reads them again to verify that the writes persisted. The shared hardware
+    DRVOFF signal remains asserted throughout this test, so no motor is
+    energized.
+  </p>
+
+  <table style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background-color: #17324d; color: white;">
+        <th style="padding: 10px; text-align: left;">Transaction</th>
+        <th style="padding: 10px; text-align: left;">SPI Action</th>
+        <th style="padding: 10px; text-align: left;">Register</th>
+        <th style="padding: 10px; text-align: left;">Purpose</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">1</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">Read</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">CTRL2</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+          Read the initial PWM-mode configuration. The expected reset value is
+          <code>0x60</code>.
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">2</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">Write</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">CTRL2</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+          Attempt to write <code>0x64</code>, selecting the intended 3-PWM
+          configuration.
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">3</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">Read</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">CTRL4</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+          Read the initial software driver-disable setting. The expected reset
+          value is <code>0x10</code>.
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">4</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">Write</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">CTRL4</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+          Attempt to write <code>0x90</code>, setting the software
+          <code>DRV_OFF</code> bit.
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">5</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">Read</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">CTRL6</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+          Read the initial buck-regulator setting. The expected reset value is
+          <code>0x00</code>.
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">6</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">Write</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">CTRL6</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+          Attempt to write <code>0x01</code>, disabling the DRV8316 internal
+          buck converter.
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">7</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">Read back</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">CTRL2</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+          Verify the CTRL2 write. A successful write would return
+          <code>0x64</code>.
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">8</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">Read back</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">CTRL4</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+          Verify the CTRL4 write. A successful write would return
+          <code>0x90</code>.
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">9</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">Read back</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">CTRL6</td>
+        <td style="padding: 10px; border-bottom: 1px solid #ddd;">
+          Verify the CTRL6 write. A successful write would return
+          <code>0x01</code>.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    The final readbacks returned <code>CTRL2 = 0x60</code>,
+    <code>CTRL4 = 0x10</code>, and <code>CTRL6 = 0x00</code>: the default
+    register values. This established that SPI reads and writes were
+    electrically valid, but the driver did not retain the requested
+    configuration changes.
+  </p>
+</section>
+    
     <section>
       <h2>Future Work</h2>
 
