@@ -225,6 +225,18 @@
       </p>
 
       <p>
+        The design choices made were both for convenience and technical specifications.
+        The BNO055 IMU, buttons, and buzzer were selected because we have used them
+        previously either in personal projects or other classes. They were familiar
+        and simple for us to implement. The DRV8316 drivers were found through a
+        thorough search of TI's website. They were one of the few monolithic driver
+        chips that could support the 24V 5A load our motors demanded. We opted for
+        monolithic drivers for ease of design. The STM32G483RET6 was selected for its
+        64 pin package and high clock speed. Having a high clock speed was pertinent
+        for running our control loop quickly.
+      </p>
+      
+      <p>
         Below are images of our project both in CAD and physically constructed. 
         Board schematics, layouts, and manufacturing files are included as well.
         The board design was a large undertaking and is not perfect; this class
@@ -247,6 +259,14 @@
         V1 balancing-cube PCB layout. Ground and 3V3 planes are omitted for readability.
       </figcaption>
         <img src="PCB Images/PCB_LAYOUT.png" alt="Board Layout" 
+          style="width: 100%; height: auto; border-radius: 6px;">
+      </figure>
+
+      <figure>
+      <figcaption>
+        Physical V1 balancing-cube PCB.
+      </figcaption>
+        <img src="PCB Images/Boardirl.jpeg" alt="Real PCB" 
           style="width: 100%; height: auto; border-radius: 6px;">
       </figure>
 
